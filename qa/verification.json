@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-05",
+  "python": "3.13.14",
+  "local_tests": {
+    "status": "PASS",
+    "count": 69,
+    "exit_code": 0
+  },
+  "baseline_comparison": {
+    "status": "PASS",
+    "graphs": 512,
+    "structural_differences": 0,
+    "notice_unchanged": true
+  },
+  "semantic_trials": "AUTHORED_NOT_EXECUTED",
+  "live_host_trial": "NOT_RUN",
+  "bounded_timing_probe": {
+    "status": "PASS",
+    "nodes": 200,
+    "edges": 199,
+    "endpoint_pairs": 1,
+    "seconds": 0.019062,
+    "scope": "single local chain; not a worst-case performance guarantee"
+  },
+  "base_archive_unchanged": true,
+  "status": "PASS"
+}

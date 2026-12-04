@@ -1,0 +1,91 @@
+--- 2.0.0/skill/polymath-cartographer/examples/weighted-dag-review.json
++++ 2.0.1/skill/polymath-cartographer/examples/weighted-dag-review.json
+@@ -1,19 +1,69 @@
+-{
+-  "schema_version": "2.0.0",
+-  "analysis_mode": "deductive_chain",
+-  "flow_threshold": 0.6,
+-  "nodes": [
+-    {"id": "Premise", "label": "Inspected incident log", "source_ref": "log-q4", "capacity": 1.0, "step_score": 0.95},
+-    {"id": "PathA", "label": "Mechanism hypothesis", "source_ref": "note-1", "capacity": 0.4, "step_score": 0.90},
+-    {"id": "PathB", "label": "Unverified rumor", "source_ref": "chat-2", "capacity": 0.15, "step_score": 0.20},
+-    {"id": "Decision", "label": "Proposed policy change", "source_ref": "draft-1", "capacity": 1.0, "step_score": 0.85}
+-  ],
+-  "edges": [
+-    {"id": "e1", "source": "Premise", "target": "PathA", "kind": "causal", "sign": "+", "capacity": 0.8},
+-    {"id": "e2", "source": "Premise", "target": "PathB", "kind": "dependency", "capacity": 0.5},
+-    {"id": "e3", "source": "PathA", "target": "Decision", "kind": "causal", "sign": "+"},
+-    {"id": "e4", "source": "PathB", "target": "Decision", "kind": "dependency"}
+-  ],
+-  "entry_nodes": ["Premise"],
+-  "target_nodes": ["Decision"]
+-}
++{
++  "schema_version": "2.0.0",
++  "analysis_mode": "deductive_chain",
++  "flow_threshold": 0.6,
++  "nodes": [
++    {
++      "id": "Intake",
++      "label": "Intake: cases/minute",
++      "source_ref": "synthetic-capacities-and-readiness-ratings",
++      "capacity": 1.0,
++      "step_score": 0.95
++    },
++    {
++      "id": "LaneA",
++      "label": "Review lane A: cases/minute",
++      "source_ref": "synthetic-capacities-and-readiness-ratings",
++      "capacity": 0.4,
++      "step_score": 0.9
++    },
++    {
++      "id": "LaneB",
++      "label": "Review lane B: cases/minute",
++      "source_ref": "synthetic-capacities-and-readiness-ratings",
++      "capacity": 0.15,
++      "step_score": 0.2
++    },
++    {
++      "id": "Dispatch",
++      "label": "Dispatch: cases/minute",
++      "source_ref": "synthetic-capacities-and-readiness-ratings",
++      "capacity": 1.0,
++      "step_score": 0.85
++    }
++  ],
++  "edges": [
++    {
++      "id": "e1",
++      "source": "Intake",
++      "target": "LaneA",
++      "kind": "information_flow",
++      "capacity": 0.8
++    },
++    {
++      "id": "e2",
++      "source": "Intake",
++      "target": "LaneB",
++      "kind": "information_flow",
++      "capacity": 0.5
++    },
++    {
++      "id": "e3",
++      "source": "LaneA",
++      "target": "Dispatch",
++      "kind": "information_flow"
++    },
++    {
++      "id": "e4",
++      "source": "LaneB",
++      "target": "Dispatch",
++      "kind": "information_flow"
++    }
++  ],
++  "entry_nodes": [
++    "Intake"
++  ],
++  "target_nodes": [
++    "Dispatch"
++  ]
++}

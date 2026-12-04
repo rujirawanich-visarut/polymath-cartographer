@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_mode": "deductive_chain",
+  "flow_threshold": 0.6,
+  "nodes": [
+    {
+      "id": "Intake",
+      "label": "Intake: cases/minute",
+      "source_ref": "synthetic-capacities-and-readiness-ratings",
+      "capacity": 1.0,
+      "step_score": 0.95
+    },
+    {
+      "id": "LaneA",
+      "label": "Review lane A: cases/minute",
+      "source_ref": "synthetic-capacities-and-readiness-ratings",
+      "capacity": 0.4,
+      "step_score": 0.9
+    },
+    {
+      "id": "LaneB",
+      "label": "Review lane B: cases/minute",
+      "source_ref": "synthetic-capacities-and-readiness-ratings",
+      "capacity": 0.15,
+      "step_score": 0.2
+    },
+    {
+      "id": "Dispatch",
+      "label": "Dispatch: cases/minute",
+      "source_ref": "synthetic-capacities-and-readiness-ratings",
+      "capacity": 1.0,
+      "step_score": 0.85
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "Intake",
+      "target": "LaneA",
+      "kind": "information_flow",
+      "capacity": 0.8
+    },
+    {
+      "id": "e2",
+      "source": "Intake",
+      "target": "LaneB",
+      "kind": "information_flow",
+      "capacity": 0.5
+    },
+    {
+      "id": "e3",
+      "source": "LaneA",
+      "target": "Dispatch",
+      "kind": "information_flow"
+    },
+    {
+      "id": "e4",
+      "source": "LaneB",
+      "target": "Dispatch",
+      "kind": "information_flow"
+    }
+  ],
+  "entry_nodes": [
+    "Intake"
+  ],
+  "target_nodes": [
+    "Dispatch"
+  ]
+}

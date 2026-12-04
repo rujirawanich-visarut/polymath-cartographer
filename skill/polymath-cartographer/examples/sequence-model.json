@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "nodes": [
+    {
+      "id": "A",
+      "label": "Receive"
+    },
+    {
+      "id": "B",
+      "label": "Review"
+    },
+    {
+      "id": "C",
+      "label": "Deliver"
+    }
+  ],
+  "edges": [
+    {
+      "id": "ab",
+      "source": "A",
+      "target": "B",
+      "kind": "sequence"
+    },
+    {
+      "id": "bc",
+      "source": "B",
+      "target": "C",
+      "kind": "sequence"
+    }
+  ]
+}

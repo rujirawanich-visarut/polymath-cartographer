@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "nodes": [
+    {"id": "Request", "source_ref": "fictional-example:1"},
+    {"id": "Build", "source_ref": "fictional-example:2"},
+    {"id": "Review", "source_ref": "fictional-example:3"},
+    {"id": "Release", "source_ref": "fictional-example:4"},
+    {"id": "Monitoring", "source_ref": "fictional-example:5"},
+    {"id": "Lessons", "source_ref": "fictional-example:6"}
+  ],
+  "edges": [
+    {"id": "e1", "source": "Request", "target": "Build", "kind": "dependency"},
+    {"id": "e2", "source": "Build", "target": "Review", "kind": "dependency"},
+    {"id": "e3", "source": "Review", "target": "Release", "kind": "dependency"},
+    {"id": "e4", "source": "Release", "target": "Monitoring", "kind": "information_flow"}
+  ],
+  "entry_nodes": ["Request"],
+  "target_nodes": ["Release"]
+}

@@ -1,0 +1,313 @@
+{
+  "package": "polymath-cartographer",
+  "version": "2.0.1",
+  "derived_from": "2.0.0",
+  "date": "2026-12-05",
+  "runtime_dependencies": "Python 3.11+ standard library only",
+  "local_verification": {
+    "date": "2026-12-05",
+    "python": "3.13.14",
+    "local_tests": {
+      "status": "PASS",
+      "count": 69,
+      "exit_code": 0
+    },
+    "baseline_comparison": {
+      "status": "PASS",
+      "graphs": 512,
+      "structural_differences": 0,
+      "notice_unchanged": true
+    },
+    "semantic_trials": "AUTHORED_NOT_EXECUTED",
+    "live_host_trial": "NOT_RUN",
+    "bounded_timing_probe": {
+      "status": "PASS",
+      "nodes": 200,
+      "edges": 199,
+      "endpoint_pairs": 1,
+      "seconds": 0.019062,
+      "scope": "single local chain; not a worst-case performance guarantee"
+    },
+    "base_archive_unchanged": true,
+    "status": "PASS"
+  },
+  "live_host_trial": "NOT_RUN",
+  "file_count": 55,
+  "files": [
+    {
+      "path": "DEPLOYMENT.md",
+      "bytes": 2859,
+      "sha256": "d25e58ff58ffb5ba64a1bb03ac9e3287f6c4fb490bb2fed15eefc3eb8efc8003"
+    },
+    {
+      "path": "DEV_NOTES.md",
+      "bytes": 5758,
+      "sha256": "521938232ed53995839603e40cc54cf4f5538602d46ca074ebb48df83c76e6f3"
+    },
+    {
+      "path": "integration/instructions_polymath_five_skills_v1_3_0.txt",
+      "bytes": 7969,
+      "sha256": "ea41e26ac9fa585b77948228fe4254930b860405f19c0b34d6b24250a9dfd890"
+    },
+    {
+      "path": "qa/build_release.py",
+      "bytes": 3568,
+      "sha256": "b924c8d98de58914e49079875e8a91af979fb26b86b2ab41825a292159b90887"
+    },
+    {
+      "path": "qa/diffs/DEPLOYMENT.md.diff",
+      "bytes": 3958,
+      "sha256": "8fbc7a4710741e89ada1ff883e081f6824417d48f979b2cfa7795791ac5d26b2"
+    },
+    {
+      "path": "qa/diffs/DEV_NOTES.md.diff",
+      "bytes": 5124,
+      "sha256": "b16d27bddd79b66b232746a5350dea82e8bdd669dfd63057a85470e1b864406f"
+    },
+    {
+      "path": "qa/diffs/qa__build_release.py.diff",
+      "bytes": 3798,
+      "sha256": "7dfa8457c1848cc1b45e78e082a6a83d94de5e13eb75fed907936f6b1e3bb0b3"
+    },
+    {
+      "path": "qa/diffs/qa__eval__red-teaming-stress-battery.md.diff",
+      "bytes": 17700,
+      "sha256": "8a7a4e513b65cb393ea770d4ffee9d037d2002ee64343fd5f1873ee08657db80"
+    },
+    {
+      "path": "qa/diffs/qa__source-baseline.json.diff",
+      "bytes": 365,
+      "sha256": "5b70aaf24dc2879a6bb72b6a20ffb4af7c4ce0bc20876489530a44696373319c"
+    },
+    {
+      "path": "qa/diffs/qa__test-results.txt.diff",
+      "bytes": 17741,
+      "sha256": "08d4171f0e597a9ccb70ec4dc34bded7aa12ffa8d2ae9ae66aa9db5e410fbb3a"
+    },
+    {
+      "path": "qa/diffs/qa__tests__test_copilot_portability.py.diff",
+      "bytes": 22207,
+      "sha256": "c967377e8dfde56afc4935be08fa14590883df4898b161b286cc4e167a0e9e8a"
+    },
+    {
+      "path": "qa/diffs/qa__tests__test_patch_regressions.py.diff",
+      "bytes": 10169,
+      "sha256": "623bb4ff275f2d51c31aa798981ae5786f4c25594344d24c80fcee4e68ee6a64"
+    },
+    {
+      "path": "qa/diffs/qa__tests__test_v2_extensions.py.diff",
+      "bytes": 15753,
+      "sha256": "c36f777533905708a9567513f0a396cad69ae17a34cb355b9c52191dbe4e8e3d"
+    },
+    {
+      "path": "qa/diffs/qa__verification.json.diff",
+      "bytes": 777,
+      "sha256": "8ee3d6960a1c0e0393da425fdcb20cb4763051e74d1cec2175effc1c6a20c1ca"
+    },
+    {
+      "path": "qa/diffs/qa__verify_release.py.diff",
+      "bytes": 4975,
+      "sha256": "baa6a0f7b4a7d67180a5ca3566d0a41dcdac1e91eb462128f540ccddbc196db6"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__examples__weighted-dag-review.json.diff",
+      "bytes": 2925,
+      "sha256": "a91234319d0a61d29a818b00989dec4fa0a7d82ce75e4aad5be9007d95d59a69"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__references__graph-contract.md.diff",
+      "bytes": 7331,
+      "sha256": "dcf1d4979f669262414db80f4e680199eb2354eaa3575afbf3b1abccd99baf56"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__scripts__analyze_graph.py.diff",
+      "bytes": 10890,
+      "sha256": "4046180edb7694cfa5f0b38388023b52b1c4d4de97f01b2b2e1171dfdc4e5b01"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__scripts__compare_trace.py.diff",
+      "bytes": 1123,
+      "sha256": "a35126bd97a406fb7889f7a35eafce874679661af1f3314af46fdd29ca083ee7"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__SKILL.md.diff",
+      "bytes": 1850,
+      "sha256": "10c8c89b6325c20125fd10b15935f8f4afb28f16f97a2482131f87eadd051e61"
+    },
+    {
+      "path": "qa/eval/red-teaming-stress-battery.md",
+      "bytes": 7883,
+      "sha256": "608859fb1109c4d7e2f15e13690923cd1ea9fb4651dc282a0a50376f4b20ddfa"
+    },
+    {
+      "path": "qa/source-baseline.json",
+      "bytes": 264,
+      "sha256": "b8767a468a4abd25d5391127ff00dc4570e0ed6f55d6ac88ba74ff19bc04ef74"
+    },
+    {
+      "path": "qa/test-results.txt",
+      "bytes": 9927,
+      "sha256": "ea16a5c32fb1bf2d1a18cafeba37eeb702064f2392aea4f9ce3d2608487b8883"
+    },
+    {
+      "path": "qa/tests/test_copilot_portability.py",
+      "bytes": 10721,
+      "sha256": "e5c57422f88c1e8892833f04ea2cd12b0141a0dbc4c12d7899f5c11724c5befb"
+    },
+    {
+      "path": "qa/tests/test_graph_regression.py",
+      "bytes": 10165,
+      "sha256": "18364df7d948f60320fb63d99cefdc6efdaa452481122a7d1fdb92a105bdecec"
+    },
+    {
+      "path": "qa/tests/test_patch_regressions.py",
+      "bytes": 9660,
+      "sha256": "f5bda52bac4252f586ecef19f0ad45d0fd51e020388057c625e64efd5f4ef564"
+    },
+    {
+      "path": "qa/tests/test_trace_comparison.py",
+      "bytes": 13597,
+      "sha256": "320ad2fda9b6f58a1ae105948635bd5397da304b6d544daa159c36903946fe08"
+    },
+    {
+      "path": "qa/tests/test_v2_extensions.py",
+      "bytes": 7592,
+      "sha256": "040c606942a4fc465183607b7cc87cd62fce83dc79b63803d2f4317af71d3a41"
+    },
+    {
+      "path": "qa/verification.json",
+      "bytes": 641,
+      "sha256": "a106e87c810a9d2191b2f903dafc03dcd2bc364b55e7bc4c0ee98c9054095418"
+    },
+    {
+      "path": "qa/verify_release.py",
+      "bytes": 4713,
+      "sha256": "059a3f8118e324e67b06596b290cf33714f441ae6242fd06247d7bdefa365c1c"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/chart-review.md",
+      "bytes": 5007,
+      "sha256": "995283d53f96f62ad1cf1acecbaa2116c8dd65a7a994b8eb75769d5662c54827"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/evidence-explorer.md",
+      "bytes": 2697,
+      "sha256": "33f5da7f6245738d150c08378f697004cd944a42c4dca32af5237889b54e416e"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/graph-review.json",
+      "bytes": 818,
+      "sha256": "53655db7706d6f5eeeb19a6e3dfa1df8d14ab5069a458a799f27f329e3f727f1"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/layered-presentation-review.md",
+      "bytes": 6052,
+      "sha256": "1847a279c401922ccc94fbe751631b7046a9123e639ccd65c5adfe147f985b90"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/metaphor-review.md",
+      "bytes": 1850,
+      "sha256": "cf96742a460bfee034fb3e23fc1bc8ae7c783a85a38436178fd5a609253076b6"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/recorded-trace.json",
+      "bytes": 766,
+      "sha256": "7fbcc65ddcc88d088bba6125514f43d2e4b50a6ccd3ce9e226d5ccb89e3cf948"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/sequence-model.json",
+      "bytes": 457,
+      "sha256": "386aea990ecac4454ed20e8c6d60bc3638e7e75c039e0c0b59b0e473ee02da8e"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/weighted-dag-review.json",
+      "bytes": 1552,
+      "sha256": "3b1e1c2b4d609c3304382ea7f7cc7fb9aafe0c4e8829101f7fb561beecbab625"
+    },
+    {
+      "path": "skill/polymath-cartographer/NOTICE.txt",
+      "bytes": 1412,
+      "sha256": "03aa6a9799016960758c070a5991333a25c602512bca51637ae17a982bc8d730"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/bounded-interpretation.md",
+      "bytes": 5101,
+      "sha256": "accd5b8962443c7fcb73b395772cb2e5808d081dae53437ac64de1dcbc4656af"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/chart-analysis.md",
+      "bytes": 3473,
+      "sha256": "97394d8b1bcb5d9c429c10ca706fd4239113784689020bb678094ff51a5e0842"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/cross-domain-relational-matrix.md",
+      "bytes": 10456,
+      "sha256": "6e34b5f558ff618bac226a900d737273f36c0be2df5f8c28a6ba5658029b11be"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/diagnostic-lenses.md",
+      "bytes": 4262,
+      "sha256": "efff01146d3a68ca1624bada22fbb052320ed23d775f78e83149aa3eb77c9c30"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/evidence-and-output.md",
+      "bytes": 6212,
+      "sha256": "10af2bf8f23e42708fef7764ec940f29808e51d70077d5fec1ccf35d64952578"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/evidence-search.md",
+      "bytes": 3794,
+      "sha256": "855abb8e714b19e3a888c41d7ce3a5427cb05146d946784513772a8e8cd09ea2"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/governed-artifact-review.md",
+      "bytes": 7514,
+      "sha256": "cc11aa81909bf90eee7bb83f5027b71f8c95db910aa14173ab6ff00c11898f51"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/graph-contract.md",
+      "bytes": 8035,
+      "sha256": "b84f349a14b8d220462b02fc17123435b0ff35f651c47ee082e2e5413a5c04bc"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/presentation-pack-analysis.md",
+      "bytes": 10982,
+      "sha256": "ee6e9fea6833c5c195118141ead8499f454a042b80f76a7e3063801087541fba"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/representation-comparison.md",
+      "bytes": 3837,
+      "sha256": "c8857ff7e078e8c66ebec8ec080ad0968d0ba422dbd0c4e7b65f34a4e8483207"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/trace-contract.md",
+      "bytes": 5308,
+      "sha256": "7d0f27c5df2c09e0529bfa9907e28b6c1543252698428ad9a61a4c02934885bf"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/visual-brief.md",
+      "bytes": 5190,
+      "sha256": "86c40cd9fc8b01a9d91e6e1cef6d3e512b60b6dc973ebf59f03d3edb55736a9a"
+    },
+    {
+      "path": "skill/polymath-cartographer/scripts/analyze_graph.py",
+      "bytes": 25997,
+      "sha256": "163f2bdb31dc3387cc4072a301ee41f9ab23669e182c24037f3e7961f46103ee"
+    },
+    {
+      "path": "skill/polymath-cartographer/scripts/compare_trace.py",
+      "bytes": 10499,
+      "sha256": "33aa6a2bba7ce4bb696e27f4babcb37cadea5d2b85471ec13a30236199158bd0"
+    },
+    {
+      "path": "skill/polymath-cartographer/SKILL.md",
+      "bytes": 13839,
+      "sha256": "74edb4fcfb78f023ef8304566d3d9b30416abfa01eeecde9b8e4d72b79410e5a"
+    },
+    {
+      "path": "skill_zips/polymath-cartographer-2.0.1-copilot.zip",
+      "bytes": 62670,
+      "sha256": "d1fc7b07236cc9a4d2379c4e3821643e3dec01c322243fcf8b9e17bb916557d5"
+    }
+  ]
+}

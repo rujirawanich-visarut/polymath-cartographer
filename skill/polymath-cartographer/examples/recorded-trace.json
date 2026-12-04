@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "observation_window": {
+    "start": "2026-10-01T00:00:00Z",
+    "end": "2026-10-24T00:00:00Z"
+  },
+  "scope": "Synthetic process v1, sampled cases; not production evidence",
+  "coverage": {
+    "status": "partial",
+    "limitations": [
+      "Review logging completeness unknown"
+    ]
+  },
+  "source_ref": "synthetic-observations-v1",
+  "model_ref": "synthetic-sequence-model-v1",
+  "mapping": {
+    "Receive": "A",
+    "Review": "B",
+    "Deliver": "C"
+  },
+  "events": [
+    {
+      "event_id": "e1",
+      "case_id": "case1",
+      "activity": "Receive",
+      "order": 0
+    },
+    {
+      "event_id": "e2",
+      "case_id": "case1",
+      "activity": "Deliver",
+      "order": 1
+    }
+  ]
+}

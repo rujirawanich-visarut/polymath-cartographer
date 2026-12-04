@@ -1,0 +1,238 @@
+--- 2.0.0/skill/polymath-cartographer/scripts/analyze_graph.py
++++ 2.0.1/skill/polymath-cartographer/scripts/analyze_graph.py
+@@ -1,6 +1,7 @@
+-"""Bounded graph structure analysis (v2.0.0). Python 3.11+, standard library only."""
++"""Bounded graph structure analysis (v2.0.1). Python 3.11+, standard library only."""
+ import argparse
+ from collections import deque
++from fractions import Fraction
+ import json
+ import math
+ from pathlib import Path
+@@ -40,8 +41,13 @@
+ 
+ 
+ def finite_positive(value, label):
+-    require(type(value) in (int, float) and math.isfinite(value) and value > 0, f"{label}: expected finite number > 0")
+-    return float(value)
++    require(type(value) in (int, float), f"{label}: expected finite number > 0")
++    try:
++        valid = math.isfinite(value) and value > 0
++    except OverflowError:
++        valid = False
++    require(valid, f"{label}: expected finite number > 0 within binary64 range")
++    return value
+ 
+ 
+ def unit_interval(value, label):
+@@ -136,6 +142,7 @@
+ # Supports A[rect], A(round), A([stadium]), A{diamond}, A((circle)),
+ # directed edges --> and -.-> with optional |plain label|, and flat subgraph ... end blocks.
+ LABEL_CHARS = r"[^\[\](){};|\"'`<>]"
++SQUARE_LABEL_CHARS = r"[^\[\];|\"'`<>]"
+ 
+ 
+ def _atom_pattern(prefix):
+@@ -144,7 +151,7 @@
+         rf"(?:"
+         rf"\(\[(?P<{prefix}_st>{c}+)\]\)"
+         rf"|\(\((?P<{prefix}_ci>{c}+)\)\)"
+-        rf"|\[(?P<{prefix}_sq>{c}+)\]"
++        rf"|\[(?P<{prefix}_sq>{SQUARE_LABEL_CHARS}+)\]"
+         rf"|\((?P<{prefix}_rd>{c}+)\)"
+         rf"|\{{(?P<{prefix}_dm>{c}+)\}}"
+         rf")"
+@@ -176,8 +183,11 @@
+     nodes, edges, explicit = {}, [], {}
+     header = False
+     active_cluster = None
+-
+-    def add(key, label, line):
++    declared_clusters = {}
++    cluster_labels = {}
++
++    def add(key, label, line, declare=False):
++        is_new = key not in nodes
+         if label is not None:
+             label = label.strip()
+             require(bool(label), f"line {line}: empty label")
+@@ -189,7 +199,9 @@
+             nodes[key] = entry
+         elif key not in nodes:
+             nodes[key] = {"id": key, "label": key, "source_ref": f"line:{line}"}
+-        if active_cluster is not None:
++        # An edge may reference a node owned by another subgraph. Only a new
++        # node or an explicit declaration can establish membership here.
++        if active_cluster is not None and (is_new or declare):
+             existing = nodes[key].get("cluster")
+             require(existing is None or existing == active_cluster, f"line {line}: conflicting subgraph cluster for {key}")
+             nodes[key]["cluster"] = active_cluster
+@@ -213,21 +225,27 @@
+             sub = SUBGRAPH_RE.fullmatch(statement)
+             if sub:
+                 require(active_cluster is None, f"line {line_no}: nested subgraphs are unsupported")
++                cid = sub.group("cid")
++                require(cid not in declared_clusters, f"line {line_no}: repeated subgraph id")
+                 clabel = sub.group("clabel")
+                 if clabel is not None:
+                     clabel = clabel.strip()
+                     require(bool(clabel), f"line {line_no}: empty subgraph label")
+                     active_cluster = clabel
+                 else:
+-                    active_cluster = sub.group("cid")
++                    active_cluster = cid
++                require(active_cluster not in cluster_labels,
++                        f"line {line_no}: distinct subgraph ids with identical labels are ambiguous; use unique labels or explicit JSON clusters")
++                declared_clusters[cid] = active_cluster
++                cluster_labels[active_cluster] = cid
+                 continue
+             match = EDGE_RE.fullmatch(statement)
+             if match:
+                 left, ll = match.group("a_id"), _extract_label(match, "a")
+                 right, rl = match.group("b_id"), _extract_label(match, "b")
+                 elabel = match.group("elabel")
+-                add(left, ll, line_no)
+-                add(right, rl, line_no)
++                add(left, ll, line_no, declare=ll is not None)
++                add(right, rl, line_no, declare=rl is not None)
+                 edge = {
+                     "id": f"e{len(edges) + 1}",
+                     "source": left,
+@@ -244,7 +262,7 @@
+             else:
+                 match = NODE_RE.fullmatch(statement)
+                 require(match is not None and match.group("a_id") not in {"end", "subgraph"}, f"line {line_no}: unsupported Mermaid statement")
+-                add(match.group("a_id"), _extract_label(match, "a"), line_no)
++                add(match.group("a_id"), _extract_label(match, "a"), line_no, declare=True)
+     require(header, "missing Mermaid header")
+     require(active_cluster is None, "unclosed subgraph block")
+     return validate_graph({"schema_version": "1.0.0", "nodes": list(nodes.values()), "edges": edges})
+@@ -312,7 +330,7 @@
+     return order if len(order) == len(ids) else []
+ 
+ 
+-def edmonds_karp_node_split(graph, source_id, target_id):
++def edmonds_karp_node_split(graph, source_id, target_id, threshold=None):
+     """Node-splitting Edmonds-Karp Max-Flow Min-Cut over supplied capacities (pure stdlib).
+ 
+     Nodes without declared capacity default to infinite capacity; edges without declared
+@@ -320,28 +338,31 @@
+     status='unbounded' when an uncapacitated path connects source_id to target_id.
+     """
+     node_caps = {n["id"]: n.get("capacity") for n in graph["nodes"]}
+-    # Use a finite sentinel larger than the sum of all finite capacities to detect unbounded paths.
+-    finite_caps = [c for c in node_caps.values() if c is not None] + [
+-        e["capacity"] for e in graph["edges"] if "capacity" in e
++    # Exact rational arithmetic on the normalized numbers' decimal renderings.
++    # JSON fractional literals are already parsed to binary64 at the CLI boundary.
++    # No absolute epsilon may erase a supplied positive capacity.
++    number = lambda value: Fraction(str(value))
++    finite_caps = [number(c) for c in node_caps.values() if c is not None] + [
++        number(e["capacity"]) for e in graph["edges"] if "capacity" in e
+     ]
+-    inf_cap = (sum(finite_caps) + 1.0) * 1000.0 if finite_caps else 1e9
++    # Any bounded cut is <= this sum. No finite capacity can reach the sentinel.
++    inf_cap = sum(finite_caps, Fraction(0)) + 1
+ 
+     cap = {}
+ 
+     def add_cap(u, v, c):
+-        cap.setdefault(u, {})[v] = cap.get(u, {}).get(v, 0.0) + c
+-        cap.setdefault(v, {}).setdefault(u, 0.0)
++        cap.setdefault(u, {})[v] = cap.get(u, {}).get(v, Fraction(0)) + c
++        cap.setdefault(v, {}).setdefault(u, Fraction(0))
+ 
+     for nid, ncap in node_caps.items():
+-        add_cap(f"{nid}:in", f"{nid}:out", ncap if ncap is not None else inf_cap)
++        add_cap(f"{nid}:in", f"{nid}:out", number(ncap) if ncap is not None else inf_cap)
+     for edge in graph["edges"]:
+         ecap = edge.get("capacity")
+-        add_cap(f"{edge['source']}:out", f"{edge['target']}:in", ecap if ecap is not None else inf_cap)
++        add_cap(f"{edge['source']}:out", f"{edge['target']}:in", number(ecap) if ecap is not None else inf_cap)
+ 
+     s = f"{source_id}:in"
+     t = f"{target_id}:out"
+-    total_flow = 0.0
+-    eps = 1e-9
++    total_flow = Fraction(0)
+ 
+     while True:
+         parent = {s: None}
+@@ -349,18 +370,18 @@
+         while q and t not in parent:
+             u = q.popleft()
+             for v in sorted(cap.get(u, {})):
+-                if v not in parent and cap[u][v] > eps:
++                if v not in parent and cap[u][v] > 0:
+                     parent[v] = u
+                     q.append(v)
+         if t not in parent:
+             break
+-        bottleneck = float("inf")
++        bottleneck = inf_cap
+         curr = t
+         while curr != s:
+             prev = parent[curr]
+             bottleneck = min(bottleneck, cap[prev][curr])
+             curr = prev
+-        if bottleneck >= inf_cap * 0.5:
++        if bottleneck >= inf_cap:
+             return {
+                 "entry": source_id,
+                 "target": target_id,
+@@ -382,7 +403,7 @@
+     while q:
+         u = q.popleft()
+         for v in sorted(cap.get(u, {})):
+-            if v not in visited and cap[u][v] > eps:
++            if v not in visited and cap[u][v] > 0:
+                 visited.add(v)
+                 q.append(v)
+ 
+@@ -394,14 +415,23 @@
+         for e in graph["edges"]
+         if f"{e['source']}:out" in visited and f"{e['target']}:in" not in visited
+     ]
+-    return {
++    try:
++        exported_flow = float(total_flow)
++    except OverflowError as exc:
++        raise InputError("computed max_flow exceeds binary64 output range") from exc
++    require(math.isfinite(exported_flow), "computed max_flow exceeds binary64 output range")
++    result = {
+         "entry": source_id,
+         "target": target_id,
+         "status": "computed",
+-        "max_flow": round(total_flow, 6),
++        "max_flow": exported_flow,
+         "min_cut_nodes": cut_nodes,
+         "min_cut_edges": cut_edges,
+     }
++    if threshold is not None:
++        result["flow_threshold"] = threshold
++        result["below_threshold"] = total_flow < number(threshold)
++    return result
+ 
+ 
+ def analyze(graph):
+@@ -510,7 +540,7 @@
+         "Absence from the graph is not absence from reality.",
+         "Centrality and cuts do not establish operational bottlenecks or real-world single points of failure.",
+         "Cycle polarity uses supplied causal labels/signs only; complex cyclic components remain unclassified.",
+-        "No capacity, duration, delay, stability or evidence authenticity is evaluated unless explicitly supplied in schema 2.0.0.",
++        "Capacity annotations are evaluated only in schema 2.0.0; duration, delay, stability and evidence authenticity are not evaluated.",
+         "Alternative topologies, tensions and Oracle questions require skill-level interpretation.",
+     ]
+ 
+@@ -529,10 +559,7 @@
+                 for target in graph["target_nodes"]:
+                     if start == target:
+                         continue
+-                    res = edmonds_karp_node_split(graph, start, target)
+-                    if threshold is not None and res["max_flow"] is not None:
+-                        res["flow_threshold"] = threshold
+-                        res["below_threshold"] = res["max_flow"] < threshold
++                    res = edmonds_karp_node_split(graph, start, target, threshold=threshold)
+                     pair_flows.append(res)
+             observations["weighted_flow_analysis"] = {
+                 "available": True,

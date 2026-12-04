@@ -1,0 +1,7 @@
+{
+  "base_archive": "polymath-cartographer-v2_0_0.zip",
+  "base_archive_sha256": "fca4dab0920204d411d373f17cd7df7c92ab17d68e14996d1027f97e967d0299",
+  "base_version": "2.0.0",
+  "comparison_baseline": "polymath-cartographer-1.4.0",
+  "date": "2026-12-05"
+}

@@ -1,0 +1,70 @@
+--- 2.0.0/skill/polymath-cartographer/references/graph-contract.md
++++ 2.0.1/skill/polymath-cartographer/references/graph-contract.md
+@@ -1,4 +1,4 @@
+-# Graph contract 2.0.0 (backward-compatible with 1.0.0)
++# Graph contract 2.0.0 — helper release 2.0.1 (also accepts 1.0.0)
+ 
+ Standard-library helper; Python 3.11+ compatible. Input limit: 1 MiB UTF-8, 200 nodes, 1000 edges. Reject duplicate JSON keys, non-finite constants, unknown fields, duplicate IDs, dangling edges and malformed types. No labels or diagram text are executed.
+ 
+@@ -6,7 +6,7 @@
+ 
+ ## JSON input (`schema_version`: `"1.0.0"` or `"2.0.0"`)
+ 
+-All `1.0.0` payloads remain 100% supported with strict field checking (unknown fields still reject). Opt into v2.0.0 extensions by setting `"schema_version": "2.0.0"`:
++The accepted `1.0.0` JSON fields and core structural observations are retained; unknown fields still reject. Release 2.0.1 fixes helper behavior without introducing a new schema. Opt into extensions with `"schema_version": "2.0.0"`:
+ 
+ ```json
+ {
+@@ -14,16 +14,16 @@
+   "analysis_mode": "deductive_chain",
+   "flow_threshold": 0.6,
+   "nodes": [
+-    {"id": "Premise", "label": "Observed signal", "capacity": 1.0, "step_score": 0.95},
+-    {"id": "Mechanism", "label": "Causal link", "capacity": 0.45, "step_score": 0.90},
+-    {"id": "Conclusion", "label": "Proposed action", "capacity": 1.0, "step_score": 0.85}
++    {"id": "Intake", "label": "Intake: cases/minute", "capacity": 1.0},
++    {"id": "Review", "label": "Review: cases/minute", "capacity": 0.45},
++    {"id": "Dispatch", "label": "Dispatch: cases/minute", "capacity": 1.0}
+   ],
+   "edges": [
+-    {"id": "e1", "source": "Premise", "target": "Mechanism", "kind": "causal", "sign": "+", "capacity": 0.8},
+-    {"id": "e2", "source": "Mechanism", "target": "Conclusion", "kind": "causal", "sign": "+", "capacity": 0.8}
++    {"id": "e1", "source": "Intake", "target": "Review", "kind": "information_flow", "capacity": 0.8},
++    {"id": "e2", "source": "Review", "target": "Dispatch", "kind": "information_flow", "capacity": 0.8}
+   ],
+-  "entry_nodes": ["Premise"],
+-  "target_nodes": ["Conclusion"]
++  "entry_nodes": ["Intake"],
++  "target_nodes": ["Dispatch"]
+ }
+ ```
+ 
+@@ -46,6 +46,15 @@
+ 3. **Optional Weighted Flow & Min-Cut (`2.0.0`):** runs node-splitting Edmonds-Karp ONLY when `entry_nodes`, `target_nodes`, and at least one `capacity` are explicitly supplied. Uncapacitated nodes/edges are treated as unbounded (never invented); if an uncapacitated path connects entry to target, status is `"unbounded"`. Never authenticates real-world capacities or operational SPOFs.
+ 4. **Optional Min-Form Weakest-Link Chain (`2.0.0`):** runs ONLY when at least one node supplies `step_score`. Reports `min_score`, `weakest_nodes`, `scored_node_count`, and `unscored_node_count` (unscored nodes stay unassessed rather than defaulting to `1.0`).
+ 
++### Interpretation and numeric policy
++
++- Declare capacity meaning and a common unit in the task context/labels (for the example: synthetic cases/minute). Do not add undeclared JSON fields. Capacities must be comparable; this helper cannot verify units, measured availability or whether paths share an omitted resource. Pair results are independent entry-to-target calculations, not simultaneous multi-source throughput.
++- Max flow is a throughput calculation on supplied annotations, not a probability, confidence score, evidence strength, causal proof or approval. Missing capacities use an unbounded modeling assumption; `status: "unbounded"` does not establish unlimited real-world capacity.
++- `min_form_chain_analysis` keeps its existing field name for compatibility. It takes the minimum across **all scored nodes**, including disconnected nodes and alternative branches. It neither selects a required path nor combines probabilities. Record the meaning/basis of user-supplied ratings separately; an unscored node is unassessed. The example's readiness ratings are illustrative annotations, not inferred measurements or evidence scores.
++- `circular_tautology_candidate` means a cycle was found in a declared deductive graph. A genuine reasoning loop, iterative method or mistaken edge is an alternative explanation. An acyclic graph may still contain invalid inference steps. No propositional or causal validity checker is implemented.
++- Capacity/threshold inputs are positive finite integers or binary64-range floats; booleans reject. CLI fractional JSON literals first undergo standard Python JSON binary64 parsing. Residual calculations then use exact standard-library `Fraction` values from the normalized numbers' decimal renderings. Arbitrary precision of the original JSON literal is not promised.
++- No fixed absolute epsilon erases positive capacity. Threshold comparisons use the rational result **before** conversion for output. `max_flow` is exported as a finite JSON float without six-decimal truncation; final binary64 rounding remains possible. A computed total outside finite binary64 output range rejects with exit 2. JSON size/node/edge limits above still apply.
++
+ ## Mermaid subset (v2.0.0)
+ 
+ ```text
+@@ -58,9 +67,10 @@
+ ```
+ 
+ - **Header:** `flowchart` or `graph` with `TD`/`TB`/`BT`/`LR`/`RL`. One statement per line or semicolon-separated. Blank lines and `%%` comments ignored.
+-- **Node shapes:** `A[rect]`, `A(round)`, `A([stadium])`, `A{diamond}`, `A((circle))`, or bare `A`. Labels cannot be empty or contain brackets/braces/parens, semicolons, pipes, quotes, backticks, `<`, or `>`.
++- **Node shapes:** `A[rect]`, `A(round)`, `A([stadium])`, `A{diamond}`, `A((circle))`, or bare `A`. Plain square-bracket labels retain support for parentheses/braces, e.g. `A[Review (Finance)]`. Other shapes exclude brackets/braces/parentheses inside labels. All labels must be nonempty and exclude semicolons, pipes, quotes, backticks, `<`, and `>`; square-bracket labels also exclude literal square brackets.
+ - **Directed edges:** `A --> B`, `A -->|plain label| B`, `A -.-> B`, `A -.->|plain label| B`. All Mermaid edges remain `kind: "unspecified"`; labels never silently establish causation.
+-- **Flat subgraphs:** `subgraph <id>` or `subgraph <id>[label]` closed by `end` assigns `cluster` to nodes inside. Nested subgraphs, unclosed `subgraph`, orphan `end`, edge chains (`A --> B --> C`), `style`/`click`/HTML/quoted labels, and conflicting explicit labels reject cleanly (`exit 2`).
++- **Flat subgraphs:** `subgraph <id>` or `subgraph <id>[label]` closed by `end`. New nodes and explicit declarations establish membership. Bare references to existing nodes in edges preserve their previous membership (or lack of membership); they can connect different groups. Explicitly declaring an already grouped node in another group rejects. Output `cluster` retains the declared label, or the ID when no label exists. Distinct IDs with identical output labels reject as ambiguous rather than silently merging; use unique labels or explicit JSON clusters. Repeated subgraph IDs reject.
++- Nested subgraphs, unclosed `subgraph`, orphan `end`, edge chains (`A --> B --> C`), `style`/`click`/HTML/quoted labels, and conflicting explicit labels reject cleanly (`exit 2`). This remains a bounded subset, not a general Mermaid renderer.
+ 
+ ## Scope
+ 

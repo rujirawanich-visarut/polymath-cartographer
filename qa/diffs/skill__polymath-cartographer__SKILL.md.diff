@@ -1,0 +1,20 @@
+--- 2.0.0/skill/polymath-cartographer/SKILL.md
++++ 2.0.1/skill/polymath-cartographer/SKILL.md
+@@ -7,7 +7,7 @@
+   research-companion), raw CSV/Excel tables (use polymath-data-explorer), or
+   slide/narrative redesign (use polymath-story-architect).
+ metadata:
+-  version: "2.0.0"
++  version: "2.0.1"
+   deployment_profile: "Portable & Microsoft 365 Copilot Agent Builder"
+   graph_contract: "2.0.0"
+ ---
+@@ -51,6 +51,8 @@
+ 
+ Read [graph-contract.md](references/graph-contract.md) before constructing or validating graph JSON. It defines supported Mermaid syntax (including rounded/diamond/circle nodes, dotted arrows and flat subgraphs), backward-compatible schema 1.0.0, opt-in schema 2.0.0 (`deductive_chain` cycle flagging, optional supplied-capacity Edmonds-Karp cuts, and optional min-form weakest-link chain scoring), size limits and exact computed scope. Never invent capacities or step scores just to trigger v2.0 checks. Input labels may be Thai/English; node/edge IDs use the declared ASCII identifier format.
+ 
++Keep capacities in a declared, consistent throughput unit; max flow is not evidence strength or conclusion confidence. Minimum step score summarizes only supplied node ratings, not path reliability or logical validity. A DAG can contain invalid deductions; a cycle is a review candidate, not proof of a tautology. See the graph contract for numeric and interpretation limits.
++
+ Resolve the skill directory from the actual resource location exposed by the runtime. Locate `scripts/analyze_graph.py` inside that directory; resolve reference files relative to it. Do not search unrelated enterprise storage, assume a Windows path or treat a guessed script path as found. If the script/resource is unavailable, report the missing check and continue scoped interpretation.
+ 
+ Two host-dependent execution paths:
