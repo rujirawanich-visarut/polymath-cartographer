@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "scope": "Selected files in this standalone polymath-cartographer repository; preserve upstream notices and exceptions",
+  "files": [
+    {
+      "path": ".gitignore",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "DELIVERY_MANIFEST.json",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "license": "CC-BY-SA-4.0",
+      "treatment": "explanatory documentation"
+    },
+    {
+      "path": "DEV_NOTES.md",
+      "license": "CC-BY-SA-4.0",
+      "treatment": "explanatory documentation"
+    },
+    {
+      "path": "LICENSE.md",
+      "license": "CC-BY-SA-4.0",
+      "treatment": "explanatory documentation"
+    },
+    {
+      "path": "LICENSES/AGPL-3.0-only.txt",
+      "treatment": "license-text",
+      "license_text": "AGPL-3.0-only"
+    },
+    {
+      "path": "LICENSES/CC-BY-SA-4.0.txt",
+      "treatment": "license-text",
+      "license_text": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "NOTICE.txt",
+      "license": "MIT AND CC-BY-SA-4.0",
+      "treatment": "project notice with retained upstream text"
+    },
+    {
+      "path": "README.md",
+      "license": "CC-BY-SA-4.0",
+      "treatment": "explanatory documentation"
+    },
+    {
+      "path": "docs/assets/polymath-cartographer-architecture.png",
+      "license": "CC-BY-SA-4.0",
+      "treatment": "explanatory documentation"
+    },
+    {
+      "path": "integration/instructions_polymath_five_skills_v1_3_0.txt",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "license-map.json",
+      "license": "CC-BY-SA-4.0",
+      "treatment": "explanatory documentation"
+    },
+    {
+      "path": "qa/build_release.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/DEPLOYMENT.md.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/DEV_NOTES.md.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__build_release.py.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__eval__red-teaming-stress-battery.md.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__source-baseline.json.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__test-results.txt.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__tests__test_copilot_portability.py.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__tests__test_patch_regressions.py.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__tests__test_v2_extensions.py.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__verification.json.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/qa__verify_release.py.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__SKILL.md.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__examples__weighted-dag-review.json.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__references__graph-contract.md.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__scripts__analyze_graph.py.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/diffs/skill__polymath-cartographer__scripts__compare_trace.py.diff",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/eval/red-teaming-stress-battery.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/source-baseline.json",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/test-results.txt",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/tests/test_copilot_portability.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/tests/test_graph_regression.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/tests/test_patch_regressions.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/tests/test_trace_comparison.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/tests/test_v2_extensions.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/verification.json",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "qa/verify_release.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/NOTICE.txt",
+      "license": "MIT",
+      "treatment": "retained upstream notice"
+    },
+    {
+      "path": "skill/polymath-cartographer/SKILL.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/chart-review.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/evidence-explorer.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/graph-review.json",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/layered-presentation-review.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/metaphor-review.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/recorded-trace.json",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/sequence-model.json",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/examples/weighted-dag-review.json",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/bounded-interpretation.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/chart-analysis.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/cross-domain-relational-matrix.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/diagnostic-lenses.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/evidence-and-output.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/evidence-search.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/governed-artifact-review.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/graph-contract.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/presentation-pack-analysis.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/representation-comparison.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/trace-contract.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/references/visual-brief.md",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/scripts/analyze_graph.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill/polymath-cartographer/scripts/compare_trace.py",
+      "license": "AGPL-3.0-only",
+      "treatment": "runtime, operational fixture or development code"
+    },
+    {
+      "path": "skill_zips/polymath-cartographer-2.0.1-copilot.zip",
+      "license": "AGPL-3.0-only AND MIT",
+      "treatment": "packaged runtime skill archive matching skill/polymath-cartographer/"
+    }
+  ]
+}

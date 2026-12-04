@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Polymath Cartographer v2.0.1
 
 **Cognitive Transducer & Structural Reasoning Engine** — *Visualization is not the endpoint; visualization is where reasoning becomes visible enough to challenge itself.*
@@ -85,7 +86,8 @@ python3 -B -m unittest discover -s qa/tests -v
 
 ---
 
-## Attribution & Notes
+## Attribution and licensing
 
-- See [DEV_NOTES.md](DEV_NOTES.md) for the complete `1.4.0 → 2.0.0 → 2.0.1` engineering log and deliberate scope boundaries.
-- Identified incorporated MIT visual-planning material retains its original notice in [skill/polymath-cartographer/NOTICE.txt](skill/polymath-cartographer/NOTICE.txt).
+- The runtime skill contracts, helper scripts, tests, and evaluation probes use **AGPL-3.0-only**; designated explanatory documentation and architecture visuals use **CC-BY-SA-4.0**. This is a split by file function matching [FDE-Companion-AI](https://github.com/rujirawanich-visarut/FDE-Companion-AI), not an `AGPL OR CC` choice for every file. See [LICENSE.md](LICENSE.md), [license-map.json](license-map.json), and the full texts in `LICENSES/`.
+- Identified incorporated MIT visual-planning material retains its original notice in [NOTICE.txt](NOTICE.txt) and [skill/polymath-cartographer/NOTICE.txt](skill/polymath-cartographer/NOTICE.txt).
+- See [DEV_NOTES.md](DEV_NOTES.md) for the complete `1.4.0 → 2.0.0 → 2.0.1` engineering log and deliberate scope boundaries. No employer, platform vendor, or model-provider affiliation or endorsement is asserted.
